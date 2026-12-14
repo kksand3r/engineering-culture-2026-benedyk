@@ -45,6 +45,8 @@ curl -X POST http://127.0.0.1:8000/items \
   -d '{"title": "Вечір акустичного джазу", "description": "Камерна сцена, вхід вільний", "status": "in_progress"}'
 
 curl http://127.0.0.1:8000/items
+
+curl -X DELETE http://127.0.0.1:8000/items/1
 ```
 
 ## Конфігурація
