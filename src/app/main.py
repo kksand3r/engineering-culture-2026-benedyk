@@ -1,8 +1,6 @@
 """HTTP-шар сервісу: чотири ендпойнти і нічого зайвого."""
 
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi import FastAPI, HTTPException
 
 from app import __version__
 from app.config import settings
@@ -51,29 +49,3 @@ def get_item(item_id: int) -> Item:
 def delete_item(item_id: int) -> None:
     if not storage.delete(item_id):
         raise HTTPException(status_code=404, detail="Запис не знайдено")
-
-
-_REASON_MESSAGES = {
-    "missing": "поле є обов'язковим",
-    "string_too_short": "значення не може бути порожнім",
-    "string_too_long": "значення перевищує дозволену довжину",
-    "enum": "невідомий статус події (допустимі: new, in_progress, done)",
-    "int_parsing": "ідентифікатор події має бути цілим числом",
-}
-
-
-@app.exception_handler(RequestValidationError)
-def handle_validation_error(_request: Request, exc: RequestValidationError) -> JSONResponse:
-    fields = []
-    for err in exc.errors():
-        loc = [str(part) for part in err.get("loc", ()) if part not in ("body", "query", "path")]
-        field_name = ".".join(loc) or "request"
-        reason = _REASON_MESSAGES.get(
-            err.get("type", ""),
-            "перевірте правильність заповнення поля",
-        )
-        fields.append({"field": field_name, "reason": reason})
-    return JSONResponse(
-        status_code=422,
-        content={"error": "Дані запиту заповнено некоректно", "fields": fields},
-    )
