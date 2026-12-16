@@ -51,6 +51,12 @@ curl http://127.0.0.1:8000/items
 curl -X DELETE http://127.0.0.1:8000/items/1
 ```
 
+## Запуск з релізу
+
+```bash
+docker run --rm -p 8000:8000 ghcr.io/kksand3r/engineering-culture-2026-benedyk:v0.1.0
+```
+
 ## Конфігурація
 
 Налаштування зчитуються зі змінних оточення у модулі `src/app/config.py`. Для локального налаштування скопіюйте шаблон у власний файл `.env`:
