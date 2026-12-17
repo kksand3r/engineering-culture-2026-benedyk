@@ -26,9 +26,13 @@ curl -f http://127.0.0.1:8000/health
 
 Очікувана відповідь: статус `200 OK` і тіло `{"status": "ok"}`.
 
-## Де шукати логи
+## Де шукати логи та метрики
 
-Сервіс виводить події роботи HTTP-сервера та застосунку у стандартний потік виводу (`stdout` процесу `uvicorn` або `docker logs <container_id>`).
+Сервіс виводить структуровані JSON-логи кожного запиту у стандартний потік виводу (`stdout` процесу `uvicorn` або `docker logs <container_id>`). Стандартний `access_log` Uvicorn вимкнено.
+
+Кожен запис логу містить поля `ts` (UTC ISO-8601), `level` (`info` / `warning` / `error`), `event`, `request_id` (також повертається у заголовку `X-Request-ID`), `method`, `path`, `status`, `duration_ms`.
+
+Агреговані метрики (`requests_total`, `errors_total`, `status_codes`, `duration_ms_p95`) доступні на ендпойнті `GET /metrics`. Для швидкої перевірки живості можна також запускати `python tools/healthcheck.py`.
 
 ## Типові збої та дії чергового
 
