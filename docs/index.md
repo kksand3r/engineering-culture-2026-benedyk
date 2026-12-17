@@ -15,3 +15,4 @@
 
 - [ADR-0001: Сховище та веб-фреймворк](adr/0001-storage-and-framework.md)
 - [ADR-0002: Життєвий цикл статусів події](adr/0002-status-lifecycle.md)
+- [ADR-0003: Перенесення `INTERNAL_API_KEY` у змінні оточення](adr/0003-internal-key-rotation.md)
