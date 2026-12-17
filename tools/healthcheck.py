@@ -11,7 +11,11 @@ import urllib.request
 
 
 def main() -> int:
-    url = sys.argv[1] if len(sys.argv) > 1 else os.getenv("HEALTHCHECK_URL", "http://127.0.0.1:8000/health")
+    url = (
+        sys.argv[1]
+        if len(sys.argv) > 1
+        else os.getenv("HEALTHCHECK_URL", "http://127.0.0.1:8000/health")
+    )
     try:
         with urllib.request.urlopen(url, timeout=3.0) as response:
             if response.status != 200:
