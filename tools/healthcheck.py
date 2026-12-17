@@ -11,11 +11,12 @@ import urllib.request
 
 
 def main() -> int:
-    url = (
+    raw_url = (
         sys.argv[1]
         if len(sys.argv) > 1
         else os.getenv("HEALTHCHECK_URL", "http://127.0.0.1:8000/health")
     )
+    url = raw_url if raw_url.rstrip("/").endswith("/health") else f"{raw_url.rstrip('/')}/health"
     try:
         with urllib.request.urlopen(url, timeout=3.0) as response:
             if response.status != 200:
