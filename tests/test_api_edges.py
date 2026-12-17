@@ -50,3 +50,11 @@ def test_combined_status_filter_and_descending_sort():
 
     assert response.status_code == 200
     assert [item["title"] for item in response.json()] == ["Пізній анонс", "Ранній анонс"]
+
+
+def test_create_event_with_too_long_description_returns_422():
+    storage.clear()
+
+    response = client.post("/items", json={"title": "Концерт", "description": "А" * 2001})
+
+    assert response.status_code == 422
