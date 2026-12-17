@@ -6,6 +6,7 @@ PY := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip
 IMAGE ?= starter-service
 TAG ?= dev
+APP_ENV ?= local
 
 .PHONY: help install lint test run build clean
 
@@ -32,7 +33,7 @@ test: install
 	$(PY) -m pytest
 
 run: install
-	APP_RELOAD=1 $(PY) -m app
+	APP_ENV=$(APP_ENV) APP_RELOAD=1 $(PY) -m app
 
 build:
 	docker build -t $(IMAGE):$(TAG) .

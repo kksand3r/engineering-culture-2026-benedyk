@@ -46,5 +46,5 @@ curl -f http://127.0.0.1:8000/health
 У разі деградації після нового релізу поверніться на попередній стабільний образ згідно з [docs/rollback.md](rollback.md):
 
 ```bash
-docker run --rm -p 8000:8000 --env-file .env ghcr.io/kksand3r/engineering-culture-2026-benedyk:v0.1.0
+docker run --rm -p 8000:8000 ghcr.io/kksand3r/engineering-culture-2026-benedyk:v0.1.0
 ```

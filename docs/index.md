@@ -14,6 +14,6 @@
 
 ## Архітектурні рішення (ADR)
 
-- [ADR-0001: Сховище та веб-фреймворк](adr/0001-storage-and-framework.md)
-- [ADR-0002: Життєвий цикл статусів події](adr/0002-status-lifecycle.md)
+- [ADR-0001: Вибір лінтера, форматера та pre-commit хуків](adr/0001-code-style.md)
+- [ADR-0002: Підхід до рефакторингу модуля розрахунку вартості замовлення](adr/0002-pricing-refactoring.md)
 - [ADR-0003: Перенесення `INTERNAL_API_KEY` у змінні оточення](adr/0003-internal-key-rotation.md)
