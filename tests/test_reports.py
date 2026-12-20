@@ -15,9 +15,31 @@ def test_summary_counts_statuses():
     assert client.get("/reports/summary").json()["new"] == 2
 
 
-def test_export_contains_every_item():
+def test_export_contains_every_item(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
     storage.clear()
-    output = build_csv(storage.list_all())
+    client.post("/items", json={"title": "Концерт у сквері"})
+    client.post("/items", json={"title": "Лекція з архітектури"})
 
-    for item in storage.list_all():
+    items = storage.list_all()
+    assert len(items) == 2
+
+    output = build_csv(items)
+    for item in items:
         assert item.title in output
+
+    response = client.get("/reports/export.csv")
+    assert response.status_code == 200
+    assert "Концерт у сквері" in response.text
+    assert "Лекція з архітектури" in response.text
+
+
+def test_export_rejects_path_traversal(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    storage.clear()
+    client.post("/items", json={"title": "Виставка"})
+
+    response = client.get("/reports/export.csv?filename=../escape.csv")
+
+    assert response.status_code == 400
+    assert not (tmp_path / "escape.csv").exists()
