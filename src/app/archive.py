@@ -38,9 +38,14 @@ class RecentWindow:
         if self._rotated:
             # Нове вікно: значення з попередньої зміни більше не репрезентативні.
             self._seen.clear()
+            self._started = time.monotonic()
+            self._rotated = False
 
         if self._calls % SAMPLE_EVERY:
             self._seen.append(count)
+            return None
+
+        if not self._seen:
             return None
 
         return round(sum(self._seen) / len(self._seen), 2)
