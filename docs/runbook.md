@@ -48,3 +48,15 @@ curl -f http://127.0.0.1:8000/health
 ```bash
 docker run --rm -p 8000:8000 ghcr.io/kksand3r/engineering-culture-2026-benedyk:v0.1.0
 ```
+
+## Аварія: масові відповіді 500
+
+Якщо `GET /items` або інший ендпойнт починає віддавати HTTP `500`, виконайте перевірку метрик і логів:
+
+```bash
+curl -s http://127.0.0.1:8000/metrics
+python3 tools/healthcheck.py http://127.0.0.1:8000
+grep '"status": 500' incident.log | head -5
+```
+
+За класом винятку в полі `"error"` локалізуйте проблемний модуль (наприклад, `ZeroDivisionError` у `src/app/archive.py` після 90 секунд роботи). За потреби негайно поверніть стабільний образ `v0.1.0` згідно з розділом «Як відкотити» вище.
